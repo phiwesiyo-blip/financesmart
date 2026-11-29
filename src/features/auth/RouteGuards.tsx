@@ -1,0 +1,18 @@
+import { Navigate } from "react-router-dom";
+import type { ReactNode } from "react";
+import { useAuth } from "./AuthContext";
+
+export function ProtectedRoute({ children }: { children: ReactNode }) {
+  const { user, loading } = useAuth();
+  if (loading) return <div className="p-8 text-slate-600">Loading...</div>;
+  if (!user) return <Navigate to="/login" replace />;
+  return <>{children}</>;
+}
+
+export function AdminRoute({ children }: { children: ReactNode }) {
+  const { user, profile, loading } = useAuth();
+  if (loading) return <div className="p-8 text-slate-600">Loading...</div>;
+  if (!user) return <Navigate to="/login" replace />;
+  if (profile?.role !== "admin") return <Navigate to="/app" replace />;
+  return <>{children}</>;
+}
